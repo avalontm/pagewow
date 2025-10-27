@@ -1,0 +1,169 @@
+.armory-container {
+  background: linear-gradient(135deg, #1e293b 0%, #1e40af 50%, #1e293b 100%);
+  min-height: 100vh;
+}
+
+.character-model-container {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.character-model-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(59, 130, 246, 0.05) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+.equipment-slot {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.equipment-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.equipment-slot.empty {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(107, 114, 128, 0.1),
+    rgba(107, 114, 128, 0.1) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border: 2px dashed rgba(107, 114, 128, 0.3);
+}
+
+.item-quality-poor { border-color: #9ca3af; color: #9ca3af; }
+.item-quality-common { border-color: #ffffff; color: #ffffff; }
+.item-quality-uncommon { border-color: #1eff00; color: #1eff00; }
+.item-quality-rare { border-color: #0070dd; color: #0070dd; }
+.item-quality-epic { border-color: #a335ee; color: #a335ee; }
+.item-quality-legendary { border-color: #ff8000; color: #ff8000; }
+.item-quality-artifact { border-color: #e6cc80; color: #e6cc80; }
+.item-quality-heirloom { border-color: #0cf; color: #0cf; }
+
+.item-tooltip {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(107, 114, 128, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  max-width: 300px;
+  z-index: 1000;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.faction-alliance {
+  color: #3b82f6;
+}
+
+.faction-horde {
+  color: #ef4444;
+}
+
+.guild-tag {
+  color: #60a5fa;
+  font-style: italic;
+}
+
+.achievement-completed {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.1) 0%, transparent 100%);
+  border-left: 4px solid #22c55e;
+}
+
+.achievement-incomplete {
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.1) 0%, transparent 100%);
+  border-left: 4px solid #eab308;
+}
+
+.pvp-rating-bronze { color: #cd7f32; }
+.pvp-rating-silver { color: #c0c0c0; }
+.pvp-rating-gold { color: #ffd700; }
+.pvp-rating-platinum { color: #e5e4e2; }
+.pvp-rating-diamond { color: #b9f2ff; }
+
+/* Animaciones para el modelo 3D */
+.character-model-loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .7;
+  }
+}
+
+.rotating-character {
+  animation: rotate360 10s linear infinite;
+}
+
+@keyframes rotate360 {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .equipment-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .character-model-container {
+    aspect-ratio: 1;
+    max-height: 300px;
+  }
+}
+
+/* Efectos de hover para los tabs */
+.armory-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.armory-tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.armory-tab:hover::before {
+  left: 100%;
+}

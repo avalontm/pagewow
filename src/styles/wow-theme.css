@@ -1,0 +1,236 @@
+/* wow-theme-classic.css */
+
+:root {
+  /* Colores clásicos */
+  --wow-gold: #CDBB79;
+  --wow-gold-dark: #9A8555;
+  --wow-blue-ui: #1C1C2A;
+  --wow-blue-highlight: #2E3B55;
+  --wow-border-metal: #3C3C3C;
+  --wow-shadow-dark: rgba(0, 0, 0, 0.9);
+
+  /* Rareza (menos saturada que retail) */
+  --wow-legendary: #FF8000;
+  --wow-epic: #A335EE;
+  --wow-rare: #4169E1;
+  --wow-uncommon: #1EFF00;
+  --wow-common: #FFFFFF;
+  --wow-poor: #9D9D9D;
+
+  /* Fondos */
+  --wow-bg: linear-gradient(180deg, #0b0d17 0%, #05060b 100%);
+  --wow-panel: linear-gradient(180deg, #1a1c2c, #0f111a);
+  --wow-panel-hover: linear-gradient(180deg, #24283a, #151720);
+
+  /* Sombras */
+  --wow-shadow-soft: 0 0 6px rgba(0, 0, 0, 0.6);
+  --wow-shadow-gold: 0 0 8px rgba(205, 187, 121, 0.5);
+  --wow-shadow-blue: 0 0 8px rgba(46, 59, 85, 0.5);
+
+  /* Bordes */
+  --wow-border: 1px solid #3C3C3C;
+  --wow-border-gold: 1px solid #CDBB79;
+}
+
+body {
+  background: var(--wow-bg);
+  color: var(--wow-common);
+  font-family: "Friz Quadrata Std", "Trebuchet MS", serif;
+  text-shadow: 1px 1px 2px var(--wow-shadow-dark);
+}
+
+/* Paneles / cards */
+.wow-card, .wow-panel {
+  background: var(--wow-panel);
+  border: var(--wow-border);
+  border-radius: 6px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.6), var(--wow-shadow-soft);
+  transition: all 0.2s ease;
+}
+
+.wow-card:hover {
+  border: var(--wow-border-gold);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.8), var(--wow-shadow-gold);
+}
+
+/* Títulos estilo Blizzard */
+h1, h2, h3 {
+  font-family: "Friz Quadrata Std", "Trebuchet MS", serif;
+  color: var(--wow-gold);
+  text-shadow: 2px 2px 3px #000, 0 0 8px #000;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+/* Botones más sobrios */
+.wow-btn-primary {
+  background: linear-gradient(180deg, #2E3B55, #1C1C2A);
+  border: 1px solid #5A6780;
+  color: #EEE;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
+}
+
+.wow-btn-primary:hover {
+  background: linear-gradient(180deg, #3A4B6A, #202633);
+  border-color: var(--wow-gold);
+  color: var(--wow-gold);
+  box-shadow: 0 0 6px var(--wow-shadow-blue);
+}
+
+/* Rareza */
+.rarity-legendary { border: 1px solid var(--wow-legendary); }
+.rarity-epic { border: 1px solid var(--wow-epic); }
+.rarity-rare { border: 1px solid var(--wow-rare); }
+.rarity-uncommon { border: 1px solid var(--wow-uncommon); }
+.rarity-poor { border: 1px solid var(--wow-poor); }
+
+/* Enlaces estilo clásico */
+a {
+  color: var(--wow-uncommon);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--wow-epic);
+  text-shadow: 0 0 6px #000;
+}
+
+
+/* --- SPINNERS --- */
+.wow-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #2E3B55;
+  border-top: 4px solid var(--wow-gold);
+  border-radius: 50%;
+  animation: wow-spin 1s linear infinite;
+  margin: auto;
+}
+
+@keyframes wow-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- BARRAS DE PROGRESO --- */
+.wow-progress {
+  background: #1C1C2A;
+  border: 1px solid var(--wow-border-metal);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 20px;
+  box-shadow: inset 0 0 4px #000;
+}
+
+.wow-progress-fill {
+  height: 100%;
+  background: linear-gradient(180deg, var(--wow-gold), var(--wow-gold-dark));
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #000;
+  text-shadow: 1px 1px 2px #CDBB79;
+  transition: width 0.4s ease;
+}
+
+/* Variantes de barras */
+.wow-progress-health {
+  background: linear-gradient(180deg, #3C6, #2A4);
+}
+.wow-progress-mana {
+  background: linear-gradient(180deg, #3399FF, #1A4C80);
+}
+.wow-progress-xp {
+  background: linear-gradient(180deg, #A335EE, #5A2A80);
+}
+
+/* --- TOOLTIPS --- */
+.wow-tooltip {
+  background: rgba(15, 15, 25, 0.95);
+  border: 1px solid var(--wow-gold);
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 0 6px #000;
+  font-size: 0.9rem;
+  color: var(--wow-common);
+  max-width: 250px;
+}
+
+.wow-tooltip h4 {
+  margin: 0 0 4px 0;
+  color: var(--wow-gold);
+  font-size: 1rem;
+}
+
+/* --- STATUS BADGES --- */
+.status-online {
+  color: #33CC33;
+  font-weight: bold;
+  text-shadow: 0 0 4px #000;
+}
+
+.status-offline {
+  color: #CC3333;
+  font-weight: bold;
+  text-shadow: 0 0 4px #000;
+}
+
+.status-neutral {
+  color: var(--wow-gold);
+  font-weight: bold;
+  text-shadow: 0 0 4px #000;
+}
+
+/* --- TABLAS / LISTAS --- */
+.wow-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+  border: 1px solid var(--wow-border-metal);
+}
+
+.wow-table th {
+  background: #2E3B55;
+  color: var(--wow-gold);
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--wow-border-metal);
+}
+
+.wow-table td {
+  padding: 8px;
+  border-bottom: 1px solid #2E2E2E;
+}
+
+.wow-table tr:nth-child(even) {
+  background: rgba(46, 59, 85, 0.3);
+}
+
+/* --- OVERLAY / MODAL --- */
+.wow-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.wow-modal {
+  background: var(--wow-panel);
+  border: 1px solid var(--wow-gold);
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 20px #000, inset 0 0 10px rgba(205, 187, 121, 0.2);
+  max-width: 500px;
+  width: 90%;
+}

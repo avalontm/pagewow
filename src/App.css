@@ -1,0 +1,44 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background: var(--wow-bg);
+  color: var(--wow-common);
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  transition: filter 300ms, transform 200ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 1em var(--wow-gold));
+  transform: scale(1.05);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 1em var(--wow-rare));
+}
+
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 15s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+  background: linear-gradient(145deg, var(--wow-panel), #101020);
+  border: 1px solid #2c2f40;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 8px rgba(255,255,255,0.05);
+}
+
+.read-the-docs {
+  color: var(--wow-poor);
+}

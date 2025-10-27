@@ -1,0 +1,71 @@
+{
+  "server": {
+    "name": "Wow Ensenada",
+    "version": "3.3.5a",
+    "expansion": "Wrath of the Lich King",
+    "type": "PvP",
+    "description": "El servidor privado más épico de World of Warcraft",
+    "maxPlayers": 200,
+    "rates": {
+      "xp": "x4",
+      "drop": "x3",
+      "reputation": "x2"
+    },
+    "host": "wow.arlid.dev",
+    "port": 8085,
+    "worldPort": 8085,
+    "soapPort": 7878
+  },
+  "realm": {
+    "name": "Renato Server",
+    "type": "PvP",
+    "timezone": "Europe/Madrid",
+    "language": "es"
+  },
+  "app": {
+    "name": "WoW Server Panel",
+    "version": "1.0.0",
+    "title": "World of Warcraft - Servidor Privado",
+    "description": "Únete a la aventura más épica en nuestro servidor de alta calidad",
+    "devMode": true,
+    "mockApi": false
+  },
+  "api": {
+    "baseUrl": "https://portal.arlid.dev/api",
+    "assetsUrl": "https://portal.arlid.dev/assets"
+  },
+  "features": {
+    "registration": true,
+    "guilds": true,
+    "pvpRankings": true,
+    "armory": false,
+    "statistics": true,
+    "donations": false
+  },
+  "social": {
+    "discord": "https://discord.gg/tu-servidor",
+    "facebook": "",
+    "twitter": "",
+    "supportEmail": "support@tu-servidor.com"
+  },
+  "theme": {
+    "primaryColor": "#3b82f6",
+    "secondaryColor": "#8b5cf6",
+    "accentColor": "#10b981",
+    "logoUrl": "/images/logo.png",
+    "faviconUrl": "/favicon.ico"
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": "El servidor está en mantenimiento. Volveremos pronto.",
+    "estimatedTime": "2 horas"
+  },
+  "announcements": {
+    "enabled": true,
+    "messages": [
+      "¡Bienvenidos a AzerothCore Legends!",
+      "Evento especial este fin de semana - Doble XP",
+      "Únete a nuestro Discord para estar al día"
+    ]
+  }
+}
